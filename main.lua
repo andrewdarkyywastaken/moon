@@ -1,13 +1,6 @@
 if shared.moonlight_loaded then
 	return false
 end
-local sdk = loadstring(game:HttpGet("https://sdk.luaprot.net"))()
-sdk.scriptId = "32347546090634330752"
-local result = sdk:checkKey(lp_key)
-if result.status ~= "VALID" then
-	messagebox(result.message, "Moonlight", 0x00000030 + 0x00010000)
-	return false
-end
 shared.moonlight_loaded = true
 if not game:IsLoaded() then
 	game.Loaded:Wait()
@@ -24,5 +17,5 @@ connection = game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(
 		)
 	end
 end)
-loadstring(game:HttpGet("https://luaprot.net/api/v3/loaders/get/32347546090634330752"))()
+loadstring(game:HttpGet("https://luaprot.net/api/v3/scripts/32347546090634330752?k=" .. lp_key))()
 return true
