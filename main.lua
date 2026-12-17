@@ -17,5 +17,7 @@ connection = game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(
 		)
 	end
 end)
-loadstring(game:HttpGet("https://luaprot.net/api/v3/scripts/32347546090634330752?k=" .. lp_key))()
+loadstring(request({
+	Url = "https://luaprot.net/api/v3/scripts/32347546090634330752?k=" .. lp_key,
+}).Body)()
 return true
